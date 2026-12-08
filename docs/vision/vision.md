@@ -1,0 +1,193 @@
+# miniti – Vision
+
+> Status: **draft v0.2** (2026-12-08), derived from the first planning session.
+> Source notes: [`discussion-draft.md`](./discussion-draft.md).
+> Items marked *(proposal)* were derived or suggested during writing and are not yet confirmed.
+> Intended to feed into an arc42 documentation later (mainly chapters 1 "Introduction and Goals" and 2 "Constraints").
+
+---
+
+## 1. In one sentence
+
+**miniti is a minimalistic ticket system: a calm, friendly place where people – alone or in small teams – write things down, flesh them out, do them and check them off. Nothing more.**
+
+The name says it: **mini**malistic **ti**cket system.
+
+## 2. Why miniti exists
+
+Keeping track of "things to do" is a universal need, but the tools for it fall into two camps:
+
+- **Heavyweight trackers** (e.g. JIRA) offer hundreds of fields, ticket types, projects, releases and workflows. They are powerful, but they demand that you learn and adopt *their* way of working before you can note down a single thing.
+- **Embedded trackers** (e.g. GitHub Issues) come close to "just tickets", but they live inside a larger platform built for something else (software development). They are cumbersome and hard to access for people outside that world.
+
+What is missing is a ticket system that is **only** a ticket system – boiled down to its essence, pleasant to use, and open to anyone.
+
+## 3. Who it is for
+
+- **Small teams** who want to collaborate on a shared set of tickets – a household, a club, a hobby group, a small organisation, friends planning something.
+- **Individuals** who want a single tidy place for their own things.
+- Explicitly **not tailored to software developers.** miniti is general-purpose: a sorting box for crochet ideas is as valid a use case as tracking chores or organising an event.
+
+Users are **registered**: everyone working with miniti has an account. Anonymous reporting is not a goal.
+
+**One instance serves one team.** A team shares one pile of tickets. Someone who is part of several teams (say, a household and a club) uses several miniti instances.
+
+## 4. Guiding principles
+
+1. **Simplicity above all.** miniti does one thing – tickets – and does it well. Every addition must justify itself against that core. When in doubt, leave it out.
+2. **A tiny core, one mechanism for everything else.** Instead of many built-in features (projects, assignees, tags, priorities, due dates …), miniti offers **one** flexible mechanism – tagflags – from which users build exactly what they need.
+3. **Nothing beyond the core is mandatory.** miniti must not force a way of working on anyone. A ticket without a project, assignee or due date is a perfectly fine ticket.
+4. **Configure anytime, lightly.** There is no big setup step and no admin page full of switches. You start immediately and adapt miniti whenever a need comes up – at the start or a year later.
+5. **The machinery stays invisible.** IDs, timestamps, authentication plumbing: they exist, but users don't have to think about them. Where they surface (e.g. referring to a ticket), it should feel natural.
+6. **Friendly, swift, clean.** The UI is lean, fast to operate and pleasant to look at. No deeply nested menus.
+7. **Reliable for the long run.** Tickets hold long-living information. Data must be stored durably and safely.
+
+*(proposal)* A quick test for new feature ideas:
+- *Can it be expressed with tagflags?* Then it is probably not a feature, but a configuration.
+- *Would a newcomer have to understand it before creating their first ticket?* Then it is too much.
+
+## 5. What miniti is not (non-goals)
+
+- No kanban boards.
+- No wiki pages.
+- No software-development tooling (sprints, releases, code integration, …).
+- No ticket types and no large set of built-in fields.
+- No icons as a means of expression (styling is done through light visual cues instead, see 6.4).
+- No complicated administration or upfront configuration.
+- No anonymous/public ticket submission.
+- No boards, alternative views or separate search pages – daily work is just the list and the ticket (see 6.5).
+- No multi-tenancy: one instance never holds several teams' data side by side.
+- *(proposal)* No comments – at least for now (see 6.6).
+
+## 6. Core concepts
+
+### 6.1 The ticket
+
+At its very core, a ticket is **a bullet point that can be checked off**. From that starting point, miniti adds only what is needed for humans to structure information:
+
+| Part | Required | Notes |
+|---|---|---|
+| **Title** | yes | What this is about. |
+| **Description** | optional | Space to flesh the ticket out. Can be deactivated entirely in the settings for the bare form. |
+| **Status** | yes | Itself a tagflag (see 6.3). |
+| **Tagflags** | 0..n | Everything else. |
+| **System fields** | automatic | ID, creation/modification info etc. Invisible or intuitive to the user. |
+
+### 6.2 Tagflags
+
+> "Tagflag" is a working name. The final name is open (see 9).
+
+A tagflag attaches a piece of structured information to a ticket. It consists of a **category** and a **value**, e.g. `project: Garden`, `assignee: Sam`, `prio: high`.
+
+With this single mechanism, users build the extras they need – and only those:
+
+| Wanted feature | Built as |
+|---|---|
+| Projects | category `project` with values like `Garden`, `Kitchen` |
+| Assignees | category `assignee` with team members as values |
+| Tags / keywords | e.g. category `topic` with free values |
+| Priority | category `prio` with `low`, `medium`, `high` |
+| Due dates | category `due` of type *date* |
+| Statuses | the built-in `status` category (see 6.3) |
+
+Properties of tagflags (decided):
+
+- **Values** can be **predefined** per category and/or entered **freely** on the ticket.
+- **Multiple values** of the same category on one ticket are allowed by default; a category can be configured to allow only one value.
+- **Optional:** a ticket may carry any number of tagflags, including none. Moving a ticket between "projects" is just changing a tagflag value.
+
+Data types (direction agreed, details open):
+
+- Some categories need more than text – a due date needs a date picker. So tagflag categories have a **data type**.
+- *(proposal)* The set of types is **tiny and closed**, and the default is invisible: creating a category means "give it a name and some values"; picking another type is a single optional choice.
+  - **choice** – text values, predefined and/or free (default)
+  - **date** – with a date picker
+  - **person** – values are the team's members, kept in sync automatically
+
+### 6.3 Status is a tagflag
+
+Status is not a special feature but **the one mandatory tagflag**. Every ticket has exactly one status value.
+
+- The values are configurable, which makes custom workflows possible without any workflow engine.
+- *(proposal)* Default values: `open` and `done` – the checkbox in its purest form.
+- Status can be styled like any other tagflag (e.g. `done` tickets greyed out).
+
+### 6.4 Styling through tagflags
+
+This is what "highly customizable" means for miniti: not more features, but **control over how things look**.
+
+- Users can attach **light visual styling** to a tagflag category or to a specific value, e.g.:
+  - a red border for `prio: high`
+  - grey and half-transparent for `project: canceled`
+- This replaces icons and colour-coded built-in fields.
+- Risk: it can make creating tagflags complicated. Styling must therefore be optional and approachable – *(proposal)* e.g. a small set of ready-made styles to pick from, rather than raw CSS by default.
+
+### 6.5 One pile: the list and the ticket
+
+All tickets of a team live in **one pile**. There are no separate spaces, boards or views; structure comes from tagflags, not from containers.
+
+**Using miniti** means moving back and forth between exactly two places:
+
+1. **The list** – the pile of tickets.
+2. **The ticket** – the details of one ticket.
+
+On the list:
+
+- **Quick filters** narrow the pile down to a project, an assignee, a status – anything that lives in tagflags. They are the main way of working with tickets.
+- *(mid term)* A **text search** over titles and descriptions sits right next to the quick filters.
+- Filtering and searching never take you elsewhere: tickets **fade in and out** of the list depending on whether they match. There is no search page.
+
+The ticket is **its own page** (not a side view): it works the same on phones and large screens, keeps the look clean, and gives every ticket a shareable link. The extra clicks are taken away instead:
+
+- **Previous / next** on the ticket page steps through the *currently filtered* list (keyboard shortcuts on desktop, swipe on mobile).
+- **The list keeps its state**: going back restores filters, search and scroll position. You never lose your place.
+- **Skimming happens in the list**: rows show title and (styled) tagflags, so a ticket only needs to be opened to read or edit it.
+
+**Configuring miniti** happens on its own pages, outside the daily flow:
+
+- administration of the instance
+- user management
+- creating and editing tagflag categories (incl. values, type, styling)
+
+These are proper pages, **not overlay dialogs**. They are there when needed and out of the way otherwise.
+
+### 6.6 Fleshing out together
+
+- The **description is the shared place** where a ticket is fleshed out; any team member can improve it.
+- *(proposal)* **No comments**, at least for now. Comments are only needed in specific situations, and they pull in threads, mentions, notifications and moderation. Adding them later is easy, removing them is not.
+- *(proposal)* What is needed instead, in the spirit of reliability:
+  - **No silently lost edits** when two people edit the same ticket at once.
+  - A quiet **change history** (who changed what, when) that stays out of the way but can answer "who wrote this?" and undo accidental damage.
+
+## 7. Collaboration and authentication
+
+- miniti supports **small teams** of registered users working on shared tickets.
+- Each instance uses **one authentication system**.
+- miniti ships with **one basic, built-in authentication**.
+- Other authentication systems can be **plugged in**, ideally contributed by the community.
+- There is exactly **one place** where external authentication happens: it accepts the external proof of identity and exchanges it for a **miniti token (JWT)**. Everything else in the system only knows this token and never deals with provider-specific details.
+- *(proposal)* A generic OIDC adapter could cover many providers (Keycloak, Google, GitHub, …) at once.
+
+## 8. Platform and reliability
+
+- miniti is **self-hosted**: people run their own instance and use it in the **browser**.
+- Hosting should be **easy** – setting up an instance must not be a project of its own.
+- **One instance = one team = one authentication system = one data layer.** No tenants.
+- Data is stored in a **persistent database**.
+- Because tickets are long-living information, **reliability and durability** are core requirements, not nice-to-haves.
+
+## 9. Open questions
+
+To be answered in upcoming sessions:
+
+- **Name for tagflags.** "Tags" and "property" are rejected; "flags" is a maybe.
+- **Data types** – is choice / date / person the right set?
+- **Styling** – who defines it (team-wide vs. personal), and how much freedom (presets vs. CSS)?
+- **Comments** – confirm "no comments for now" (6.6)?
+- **Quick filters** – how are they combined (e.g. `project: Garden` *and* `status: open`)? Sorting? Can filters be remembered?
+- **Roles** – is everyone in a team equal, or are there admins/owners (e.g. who may configure tagflags)?
+- **Easy hosting** – what does "easy" mean concretely (single container, single binary, …)?
+- **Description format** – plain text or lightweight formatting (e.g. Markdown)?
+- **Ticket end of life** – are done tickets archived, deleted, or simply kept with their status?
+- **Data ownership** – export/import, so long-living information is never locked in.
+- **Notifications** – needed at all, and if so, how minimal?
