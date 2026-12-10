@@ -94,24 +94,39 @@ With this single mechanism, users build the extras they need – and only those:
 |---|---|
 | Projects | a `project` stamp with values like `Garden`, `Kitchen` |
 | Assignees | an `assignee` stamp with team members as values |
-| Tags / keywords | e.g. a `topic` stamp with free values |
+| Tags / keywords | e.g. an open `topic` stamp – anyone can add values |
 | Priority | a `prio` stamp with `low`, `medium`, `high` |
 | Due dates | a `due` stamp of kind *date* |
 | Statuses | the built-in `status` stamp (see 6.3) |
 
 Properties of stamps (decided):
 
-- **Values** can be **predefined** per stamp and/or entered **freely** on the ticket.
+- **One list of values per stamp.** There is no difference between values set up in advance and values typed in later: a new value entered on a ticket is simply added to the stamp's list.
+- **Open or fixed:** an *open* stamp lets anyone add new values while stamping (e.g. `project`, `topic`); a *fixed* stamp only accepts values already in its list (e.g. `prio`). Like a real rubber stamp with a fixed set of faces versus one you set the letters in yourself – except that miniti keeps every face that was ever set, in the stamp's list. In the UI this is a single switch, e.g. *"Allow new values while stamping"*.
+- **Values stay manageable.** Free-form tags tend to get messy when several people maintain them, each a bit differently. Because every value lives in the stamp's list, the stamp's configuration page is the place to tidy up. *(proposal)* Tools for that:
+  - **suggestions while typing**, ignoring upper/lower case (typing `garden` offers `Garden`)
+  - **rename** a value – every imprint follows
+  - **merge** values (`Gardening` into `Garden`) – every imprint follows
+  - **retire** a value – no longer suggested, but kept on existing tickets
 - **Multiple imprints** of the same stamp on one ticket are allowed by default; a stamp can be configured to allow only one value per ticket.
 - **Optional:** a ticket may carry any number of imprints, including none. Moving a ticket between "projects" is just changing a value.
 
-Kinds (direction agreed, details open):
+Kinds (decided in session 2, 2026-12-10):
 
 - Some stamps need more than text – a due date needs a date picker. So every stamp has a **kind**.
-- *(proposal)* The set of kinds is **tiny and closed**, and the default is invisible: creating a stamp means "give it a name and some values"; picking another kind is a single optional choice.
-  - **choice** – text values, predefined and/or free (default)
-  - **date** – with a date picker
-  - **person** – values are the team's members, kept in sync automatically
+- The set of kinds is **tiny** and cannot be extended by users, and the default is invisible: creating a stamp means "give it a name and some values"; picking another kind is a single optional choice.
+  - **text** (default) – a *text stamp*: values are short texts, open or fixed (see above)
+  - **date** – a *date stamp*: values are picked with a date picker
+  - **person** – a *person stamp*: values are people of the team
+- **Test for new kinds:** a kind exists to help people **enter** values (a date picker, a list of team members), not to help machines filter them. People only need text; filtering works on the values (see quick filters, §9).
+- **No number kind.** A text stamp already accepts `4`. A number kind would only add input validation, and it would lock a stamp in: as soon as someone needs `none` or `varies`, the stamp would have to be rebuilt. Numeric filtering is handled by the quick filters instead.
+
+Person stamps:
+
+- **Who can be picked:** all team members (default, kept in sync automatically) or a selected set of people.
+- **`everybody`** can be switched on as an extra value. It means the whole team, including people who join later.
+- **No `nobody` value.** A ticket without an imprint of the stamp already means "unassigned"; quick filters can find it (see §9).
+- **Former members** stay on existing imprints, marked with a hint, e.g. `Sam (former member)`, so the history stays correct.
 
 ### 6.3 Status is a stamp
 
@@ -189,10 +204,12 @@ These are proper pages, **not overlay dialogs**. They are there when needed and 
 
 To be answered in upcoming sessions:
 
-- **Kinds** – is choice / date / person the right set?
 - **Styling** – who defines it (team-wide vs. personal), and how much freedom (presets vs. CSS)?
 - **Comments** – confirm "no comments for now" (6.6)?
 - **Quick filters** – how are they combined (e.g. `project: Garden` *and* `status: open`)? Sorting? Can filters be remembered?
+  - Must: filter for tickets **without** an imprint of a stamp ("no assignee"), for every stamp.
+  - *(proposal)* Numeric comparisons (`cooking time < 60`) on values that look like numbers; other values (`none`, `varies`) simply don't match. Offered only when a stamp has such values. Start strict (plain numbers only), then see what people type (`1,5`, `60 min`, …).
+  - *(proposal)* Sorting: numbers as numbers, text alphabetically.
 - **Roles** – is everyone in a team equal, or are there admins/owners (e.g. who may configure stamps)?
 - **Easy hosting** – what does "easy" mean concretely (single container, single binary, …)?
 - **Description format** – plain text or lightweight formatting (e.g. Markdown)?

@@ -33,7 +33,7 @@ Settle the remaining proposals/open questions in `vision.md` §9 that block late
 
 - Comments: confirm "no comments for now".
 - ~~Name for tagflags~~ → **stamp** (decided 2026-12-10).
-- Stamp kinds (choice / date / person?). Terms decided 2026-12-10: stamp, value, kind, imprint (see vision §6.2).
+- ~~Stamp kinds~~ → **text / date / person**, no number kind; open/fixed stamps; person options (decided 2026-12-10, see vision §6.2).
 - Roles: everyone equal, or admins?
 - Then: remove "draft", bump `vision.md` to v1.0.
 

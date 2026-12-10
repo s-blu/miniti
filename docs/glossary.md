@@ -23,8 +23,9 @@ A desk with a few rubber stamps: the *project* stamp, the *due date* stamp, the 
 | Term | Status | Meaning | Avoid |
 |---|---|---|---|
 | **stamp** | decided | A configured kind of information that can be put on tickets. Has a name, values, a kind and optionally a style. Example: the `project` stamp. | tagflag (old working name), tag, flag, label, category, field, property, attribute |
-| **value** | decided | What a stamp prints onto a ticket. Can be predefined on the stamp and/or entered freely. Example: `Garden`. | option, entry |
-| **kind** | decided (term) / proposal (set) | What sort of values a stamp holds. *(proposal)* **choice** (default), **date**, **person**. | type, data type |
+| **value** | decided | What a stamp prints onto a ticket. Each stamp has one list of values; a value typed in on a ticket is added to that list. Example: `Garden`. | option, entry |
+| **open / fixed** | decided | An *open* stamp lets anyone add new values while stamping; a *fixed* stamp only accepts values already in its list. | closed, free / predefined, locked |
+| **kind** | decided | What sort of values a stamp holds: **text** (default), **date** or **person**. Spoken of as a *text stamp*, *date stamp*, *person stamp*. | type, data type, choice, select, number |
 | **imprint** | decided | One stamp with its value on one ticket, e.g. `project: Garden` on ticket 42. Used in docs and code; the UI says "stamped with". | tagging, assignment |
 | **stamped with** | decided (for now) | UI wording for a ticket's imprints: "stamped with `project: Garden`". To be revisited once people use it. | tagged with |
 | **style** | proposal | Light visual styling attached to a stamp or to a single value, e.g. a red border for `prio: high`. | theme, icon, colour code |
