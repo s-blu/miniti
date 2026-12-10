@@ -1,7 +1,8 @@
 # miniti – Vision
 
-> Status: **draft v0.2** (2026-12-08), derived from the first planning session.
-> Source notes: [`discussion-draft.md`](./discussion-draft.md).
+> Status: **v1.0** (2026-12-10). v0.x came from planning session 1 (2026-12-08); session 2 named the core terms (stamps, overview) and settled kinds, comments, change history and roles.
+> Source notes: [`discussion-draft.md`](./discussion-draft.md) (session 1). Session 2 decisions are marked "decided in session 2" in place.
+> Later decisions raise the minor version (v1.1, v1.2, …). Remaining questions are in §9; they are details within the vision, not its direction.
 > Items marked *(proposal)* were derived or suggested during writing and are not yet confirmed.
 > Intended to feed into an arc42 documentation later (mainly chapters 1 "Introduction and Goals" and 2 "Constraints").
 
@@ -57,7 +58,7 @@ Users are **registered**: everyone working with miniti has an account. Anonymous
 - No anonymous/public ticket submission.
 - No boards, alternative views or separate search pages – daily work is just the overview and the ticket (see 6.5).
 - No multi-tenancy: one instance never holds several teams' data side by side.
-- *(proposal)* No comments – at least for now (see 6.6).
+- No comments – at least for now (see 6.6).
 
 ## 6. Core concepts
 
@@ -178,10 +179,13 @@ These are proper pages, **not overlay dialogs**. They are there when needed and 
 ### 6.6 Fleshing out together
 
 - The **description is the shared place** where a ticket is fleshed out; any team member can improve it.
-- *(proposal)* **No comments**, at least for now. Comments are only needed in specific situations, and they pull in threads, mentions, notifications and moderation. Adding them later is easy, removing them is not.
-- *(proposal)* What is needed instead, in the spirit of reliability:
-  - **No silently lost edits** when two people edit the same ticket at once.
-  - A quiet **change history** (who changed what, when) that stays out of the way but can answer "who wrote this?" and undo accidental damage.
+- **No comments**, at least for now (decided in session 2, 2026-12-10). Reasons:
+  - People using miniti on their own don't need comments at all.
+  - Commenting is a rather specific way of collaborating. Many teams never comment and instead add blocks to the description.
+  - Comments pull in threads, mentions, notifications and moderation. Adding them later is easy, removing them is not.
+- What is needed instead, in the spirit of reliability:
+  - **Change history** (decided in session 2, 2026-12-10): every change is recorded **from the very first version** – title, description, imprints, status, deletion, and changes to stamps themselves (e.g. renaming or merging values, recorded once on the stamp, not once per ticket). Recorded: who changed what, and when. "Last updated" is derived from it. A history view, "who wrote this?" and undo can be built on top later; the data is already there.
+  - **No silently lost edits** (decided in session 2, 2026-12-10): when two people edit the same ticket at once, miniti never silently overwrites the other person's change. How exactly is decided later; *(proposal)* the simplest way: notice it on save ("Sam changed this ticket in the meantime") and show both versions. The change history provides what is needed to detect it.
 
 ## 7. Collaboration and authentication
 
@@ -191,6 +195,21 @@ These are proper pages, **not overlay dialogs**. They are there when needed and 
 - Other authentication systems can be **plugged in**, ideally contributed by the community.
 - There is exactly **one place** where external authentication happens: it accepts the external proof of identity and exchanges it for a **miniti token (JWT)**. Everything else in the system only knows this token and never deals with provider-specific details.
 - *(proposal)* A generic OIDC adapter could cover many providers (Keycloak, Google, GitHub, …) at once.
+
+### 7.1 Roles
+
+Decided in session 2 (2026-12-10): **two roles, nothing more.**
+
+| | Member | Admin |
+|---|---|---|
+| Create, edit and stamp tickets | ✓ | ✓ |
+| Configure stamps (create, rename, merge, open/fixed, …) | ✓ by default – see below | ✓ |
+| Manage users (invite, remove, promote to admin) | | ✓ |
+| Instance settings (authentication system, description on/off, …) | | ✓ |
+
+- The person who sets up the instance is its first admin. Admins can **promote other users to admin**, so an instance can have two or three of them. *(proposal)* An instance always keeps at least one admin.
+- **Stamp configuration for members:** admins decide whether members may configure stamps. It is **on by default**, because that fits "configure anytime, lightly"; the change history makes mistakes visible and fixable. *To be discussed again later* (see §9).
+- Someone using miniti alone is both admin and member and never notices the difference.
 
 ## 8. Platform and reliability
 
@@ -205,12 +224,11 @@ These are proper pages, **not overlay dialogs**. They are there when needed and 
 To be answered in upcoming sessions:
 
 - **Styling** – who defines it (team-wide vs. personal), and how much freedom (presets vs. CSS)?
-- **Comments** – confirm "no comments for now" (6.6)?
 - **Quick filters** – how are they combined (e.g. `project: Garden` *and* `status: open`)? Sorting? Can filters be remembered?
   - Must: filter for tickets **without** an imprint of a stamp ("no assignee"), for every stamp.
   - *(proposal)* Numeric comparisons (`cooking time < 60`) on values that look like numbers; other values (`none`, `varies`) simply don't match. Offered only when a stamp has such values. Start strict (plain numbers only), then see what people type (`1,5`, `60 min`, …).
   - *(proposal)* Sorting: numbers as numbers, text alphabetically.
-- **Roles** – is everyone in a team equal, or are there admins/owners (e.g. who may configure stamps)?
+- **Stamp configuration by members** – on by default, admins can switch it off (7.1). Revisit: is that the right default, and is the switch needed at all?
 - **Easy hosting** – what does "easy" mean concretely (single container, single binary, …)?
 - **Description format** – plain text or lightweight formatting (e.g. Markdown)?
 - **Ticket end of life** – are done tickets archived, deleted, or simply kept with their status?

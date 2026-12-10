@@ -45,7 +45,9 @@ A desk with a few rubber stamps: the *project* stamp, the *due date* stamp, the 
 | Term | Status | Meaning | Avoid |
 |---|---|---|---|
 | **team** | decided | The registered users who share one set of tickets. Can be a single person. | organisation, workspace, tenant |
-| **user** | decided | A registered person with an account. No anonymous use. | member (fine in prose), reporter |
+| **user** | decided | A registered person with an account. No anonymous use. Has one of two roles: member or admin. | reporter |
+| **member** | decided | The default role: works with tickets and, unless an admin switches it off, configures stamps. | user (as a role), editor, contributor |
+| **admin** | decided | The role that also manages users and the instance settings. The person who sets up the instance is the first admin; admins can promote others. | owner, administrator (fine in prose), superuser |
 | **instance** | decided | One running, self-hosted miniti. One instance = one team = one authentication system = one data layer. | tenant, workspace, server |
 | **miniti token** | decided | The JWT miniti issues after authentication. Everything except the one exchange point only knows this token. | session, provider token |
 | **authentication system** | decided | How an instance verifies users: the built-in one, or one plugged in (e.g. *(proposal)* a generic OIDC adapter). One per instance. | login provider (fine in prose) |
