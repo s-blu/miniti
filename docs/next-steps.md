@@ -22,7 +22,7 @@ docs/
   personas/               proto personas, one file each
   architecture/           arc42 "lite": only the chapters we actually need
   adr/                    architecture decision records, one file per decision, numbered
-  glossary.md             terms (ticket, tagflag, status, instance, …) – important so agents use words consistently
+  glossary.md             terms (ticket, stamp, status, instance, …) – important so agents use words consistently
 ```
 
 ## Next session – agreed agenda
@@ -32,8 +32,8 @@ docs/
 Settle the remaining proposals/open questions in `vision.md` §9 that block later work:
 
 - Comments: confirm "no comments for now".
-- Name for tagflags (needed before glossary and code!).
-- Tagflag data types (choice / date / person?).
+- ~~Name for tagflags~~ → **stamp** (decided 2026-12-10).
+- Stamp kinds (choice / date / person?). Terms decided 2026-12-10: stamp, value, kind, imprint (see vision §6.2).
 - Roles: everyone equal, or admins?
 - Then: remove "draft", bump `vision.md` to v1.0.
 
@@ -42,7 +42,7 @@ Settle the remaining proposals/open questions in `vision.md` §9 that block late
 Go through all 31 issues against the vision and decide per issue: **keep** (to be carried over into the fresh start) or **discard**. A first sorting:
 
 - fits as-is: #8 list, #9 ticket as separate page, #16 edit ticket, #17 user accounts, #15 filter (→ quick filters)
-- becomes a tagflag: #13 states, #14 tags, #18 assignees, #23 projects, #20 priority with visual effect (→ styling)
+- becomes a stamp: #13 states, #14 tags, #18 assignees, #23 projects, #20 priority with visual effect (→ styling)
 - matches proposals: #24 change history, #22 comments (→ proposal: no)
 - still open in vision: #21 archive, #19 linking tickets
 - **contradicts the vision**: #12 "plan and document code changes" (miniti is not for software development)
@@ -94,6 +94,6 @@ Re-decide the stack against the new requirements – self-hosted and **easy to h
 
 ### Dogfooding: plan miniti with miniti ASAP
 
-- Define the **smallest miniti that can hold its own planning**: list, ticket page, title/description/status – probably before tagflags are complete.
+- Define the **smallest miniti that can hold its own planning**: overview, ticket page, title/description/status – probably before stamps are complete.
 - As soon as it runs, move planning there. The repo keeps copies of all decisions and docs (the docs stay the source of truth for agents).
 - Until then, track work in GitHub issues or this file.
